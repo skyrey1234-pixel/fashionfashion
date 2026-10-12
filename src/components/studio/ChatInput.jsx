@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ArrowUp } from "lucide-react";
 import AttachmentPicker from "@/components/studio/AttachmentPicker";
+import VoiceButton from "@/components/studio/VoiceButton";
 
 export default function ChatInput({ onSend, disabled }) {
   const [value, setValue] = useState("");
@@ -22,7 +23,13 @@ export default function ChatInput({ onSend, disabled }) {
           onChange={(e) => setValue(e.target.value)}
           placeholder="Describe the piece — or attach a photo or document to edit…"
           disabled={disabled}
-          className="w-full rounded-full border border-stone-300 bg-white px-6 py-4 pl-12 pr-14 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors shadow-sm disabled:opacity-60"
+          className="w-full rounded-full border border-stone-300 bg-white px-6 py-4 pl-12 pr-24 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors shadow-sm disabled:opacity-60"
+        />
+        <VoiceButton
+          disabled={disabled}
+          onText={setValue}
+          onDone={(t) => { setValue(""); setFiles([]); onSend(t, files); }}
+          className="absolute right-14 top-1/2 -translate-y-1/2 w-9 h-9"
         />
         <button
           type="submit"

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 import ChatMessage from "@/components/studio/ChatMessage";
 import WorkingIndicator from "@/components/studio/WorkingIndicator";
+import VoiceButton from "@/components/studio/VoiceButton";
 
 export default function EditorChat({ messages, working, onSend }) {
   const [value, setValue] = useState("");
@@ -58,7 +59,13 @@ export default function EditorChat({ messages, working, onSend }) {
             onChange={(e) => setValue(e.target.value)}
             placeholder="Describe your next change…"
             disabled={!!working}
-            className="w-full rounded-full border border-stone-300 bg-white px-5 py-3 pr-12 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors disabled:opacity-60"
+            className="w-full rounded-full border border-stone-300 bg-white px-5 py-3 pr-24 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors disabled:opacity-60"
+          />
+          <VoiceButton
+            disabled={!!working}
+            onText={setValue}
+            onDone={(t) => { setValue(""); onSend(t); }}
+            className="absolute right-12 top-1/2 -translate-y-1/2 w-8 h-8"
           />
           <button
             type="submit"
